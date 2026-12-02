@@ -10,7 +10,11 @@ def check(cond, msg):
 MOCK = """window.claude = {use: async n => n === 'sample' ? Object.assign(async () => ({text: ''}),
   {json: async (p) => { window.__prompt = p; return {covered: [1, 3], wrong: 'SJF is never preemptive', tip: 'Mention SRTF.'}; }}) : null};"""
 with sync_playwright() as pw:
-    br = pw.chromium.launch()
+    # Playwright's own Chromium when it is downloaded, otherwise the computer's Chrome (as check_lab.py does).
+    try:
+        br = pw.chromium.launch()
+    except Exception:
+        br = pw.chromium.launch(channel="chrome")
     ctx = br.new_context(viewport={"width": 1100, "height": 900})
     ctx.add_init_script(MOCK)
     pg = ctx.new_page()
