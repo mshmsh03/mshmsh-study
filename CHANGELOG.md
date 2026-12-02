@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.1 (2026-12-02)
+
+- The repo is also a Claude plugin (`.claude-plugin/plugin.json`), listed in the marketplace `mshmsh03/mshmsh-skills`. Added there in the Claude app with Sync automatically on, the skill updates itself on every change to main, with no zip to upload. The zip stays for anyone who prefers it. The plugin file sets no version on purpose: each commit is then a new version, so every change to main reaches people.
+
 ## 2.2.0 (2026-12-02)
 
 The skill now runs in Claude Code on your own computer, not only in the Claude app.

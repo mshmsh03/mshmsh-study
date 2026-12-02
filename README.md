@@ -16,9 +16,20 @@ It reads PDFs, PowerPoint files with their speaker notes, photos of slides or no
 
 ## Install
 
-**Claude app:** download [mshmsh-study.zip](https://github.com/mshmsh03/mshmsh-study/releases/download/latest/mshmsh-study.zip) and upload it in your skill settings. To update, upload the new zip in place of the old one.
+**Claude app, updating itself:** go to Customize > Plugins > Add > Add marketplace, enter `mshmsh03/mshmsh-skills`, turn on Sync automatically, and install mshmsh-study from it. Every new version arrives by itself. It shows up as `mshmsh-study:mshmsh-study`.
 
-**Claude Code:**
+**Claude app, by hand:** download [mshmsh-study.zip](https://github.com/mshmsh03/mshmsh-study/releases/download/latest/mshmsh-study.zip) and upload it in your skill settings. To update, upload the new zip in place of the old one. Use one way or the other, not both, so the skill doesn't load twice.
+
+**Claude Code, as a plugin:**
+
+```bash
+claude plugin marketplace add mshmsh03/mshmsh-skills
+claude plugin install mshmsh-study@mshmsh-skills
+```
+
+Then turn on updates for it once: type `/plugin`, open the Marketplaces tab, pick mshmsh-skills and turn auto-update on. It is off by default for marketplaces outside Anthropic's. Without it, `claude plugin update mshmsh-study@mshmsh-skills` gets the newest version.
+
+**Claude Code, as a plain skill:**
 
 ```bash
 npx skills add mshmsh03/mshmsh-study
