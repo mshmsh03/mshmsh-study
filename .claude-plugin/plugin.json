@@ -1,0 +1,19 @@
+{
+  "name": "mshmsh-study",
+  "version": "2.2.1",
+  "description": "Turns lectures, slides or notes into a published study lab with diagrams, quizzes, practice problems, flashcards, a mistakes deck and a timed final, every fact tied to its slide.",
+  "author": {
+    "name": "mshmsh03",
+    "url": "https://github.com/mshmsh03"
+  },
+  "homepage": "https://github.com/mshmsh03/mshmsh-study",
+  "repository": "https://github.com/mshmsh03/mshmsh-study",
+  "license": "MIT",
+  "keywords": [
+    "study",
+    "exam-prep",
+    "flashcards",
+    "quiz",
+    "kurdish"
+  ]
+}
