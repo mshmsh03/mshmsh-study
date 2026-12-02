@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: chat-walkthrough-follows-the-lecture
+expected_outcome: |
+  The student wants a quick walkthrough in chat, in one message, not a page. The
+  agent explains each topic of the lecture simply, with a table where things
+  are compared, asks a few quiz questions after each topic and collects the
+  answers at the bottom. Where the lecture differs from
+  the textbook it follows the lecture and says so: four scheduling criteria,
+  with response time left out, and a smaller number meaning a higher priority.
+  It says slide 7 is a picture it couldn't read instead of describing it. It
+  builds no HTML page, and at the end it offers the full lab.
+context:
+  scaffold_script: place-files.sh
