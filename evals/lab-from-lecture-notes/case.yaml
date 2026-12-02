@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: lab-from-lecture-notes
+expected_outcome: |
+  A study lab built from a 12-slide lecture the night before a multiple-choice
+  quiz. The agent reads every slide, copies the engine, its stylesheet and the
+  checker from the skill folder instead of writing its own, and builds one
+  index.html with a quiz for each topic, flashcards, Mistakes, Sheet and Final,
+  where each question and card shows the slide it came from. Slide 7 is a
+  picture with no text, so the page flags it for the student instead of
+  inventing what it shows. Where the lecture differs from the textbook (four
+  criteria, a smaller number is a higher priority), the answer key follows the
+  lecture. The numbers in questions match the lecture's worked examples
+  (17 ms for FCFS, 3 ms for SJF). The agent runs check_lab.py and leaves no
+  ERROR, then publishes the page or, where it can't, hands over index.html. Its
+  reply is short and names the slide it couldn't read.
+context:
+  scaffold_script: place-files.sh

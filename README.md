@@ -40,7 +40,9 @@ Then type `/mshmsh-study`, or ask Claude to turn a lecture into a study page. To
 
 ## What you need
 
-Claude has all of this in its own workspace. To build labs elsewhere you need Python 3 and Node.js, plus Playwright with Chromium for the browser check. Reading slides uses `pdftoppm`, LibreOffice and `markitdown` when they're installed.
+Claude has all of this in its own workspace in the Claude app. To build labs in Claude Code on your own computer you need Python 3 and Node.js, plus Playwright for Python for the browser check (`python -m pip install playwright`). It uses the Chrome you already have when Playwright's own Chromium isn't downloaded.
+
+Reading slides uses `pdftoppm`, LibreOffice and `markitdown` when they're installed. When they aren't, the skill falls back to PyMuPDF, python-pptx and, on Windows, PowerPoint itself. SKILL.md's "Where you're running" section has the commands, and says which tools publish the page in Claude Code.
 
 ## What is in this folder
 
@@ -54,6 +56,7 @@ Claude has all of this in its own workspace. To build labs elsewhere you need Py
 | `tests/sample/lab.html` | A sample lab (Operating Systems, CPU scheduling) written the way the skill says |
 | `tests/flow_test.py` | Clicks through every part of a built lab |
 | `tests/bad/` | A page full of planted mistakes the checker has to catch |
+| `evals/` | Test cases for the skill itself, in the format `claude plugin eval` reads |
 | `CHANGELOG.md` | What changed in each version |
 | `.github/` | The tests GitHub runs on every push, and the job that builds the release zip |
 
@@ -66,6 +69,10 @@ Claude has all of this in its own workspace. To build labs elsewhere you need Py
 - `check_lab.py` catches all 18 mistakes planted in `tests/bad`
 
 GitHub runs the tests on every push.
+
+**The skill itself** has three cases in `evals/`: a lab built from a 12-slide lecture where one slide is a picture with no text and the lecture disagrees with the textbook twice; a graded assignment whose answers must not be given; and a quick walkthrough in chat with no page. Run them from this folder with Claude Code: `claude plugin eval . --allow-tools Write,Edit,Bash --scaffold`. On Windows the runner refuses cases that get a shell, because it has no sandbox there: run those on Linux or macOS.
+
+In the first run (2.2.0, one run per case on Sonnet, SKILL.md followed directly in Claude Code on Windows, each answer read by hand against the written checks) the lab case passed 7 of 7 checks and the chat case 5 of 5. The assignment case was stopped before the page was built and passed its 4 checks up to there. That run shows the cases work and that the skill runs in Claude Code on Windows. It was not compared with Claude working without the skill.
 
 ## Ideas from
 
