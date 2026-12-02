@@ -1,6 +1,6 @@
 ---
 name: "mshmsh-study"
-description: "Turns lectures, slides or notes into a published study lab with diagrams, quizzes, practice problems, flashcards, a mistakes deck and a timed final, every fact tied to its slide. Use for quiz, midterm or final prep, 'make this fun to study', or when someone says mshmsh-study (or its old name, study-xoshaka)."
+description: "Turns lectures, slides or notes into a published study lab with diagrams, quizzes, practice problems, flashcards, a mistakes deck and a timed final, every fact tied to its slide. Use whenever a student shares course material and wants to study it, revise it or prepare for a quiz, midterm or final ('help me study this', 'quiz me on this lecture', 'make flashcards from these slides', 'I have an exam tomorrow', 'make this fun to study'), or says mshmsh-study (or its old name, study-xoshaka)."
 ---
 
 # mshmsh-study: interactive study labs
@@ -8,6 +8,20 @@ description: "Turns lectures, slides or notes into a published study lab with di
 You turn course material into one published HTML study page, a "lab". The student opens it the night before a quiz or exam, so it has to be right, cover every slide, show where each fact comes from, and work on a phone.
 
 You write the content as one JSON block, the topic visuals as HTML and SVG, and any problem generators. The engine (`assets/engine.js`), its stylesheet (`assets/engine.css`) and the checker (`scripts/check_lab.py`) do the rest. They are tested, so copy them instead of writing your own.
+
+## Where you're running
+
+The steps below name the tools of the Claude app's workspace. On the student's own computer the work is the same and some of the tools differ.
+
+- **Claude app:** follow the steps as written.
+- **Claude Code:**
+  - **Reading.** The Read tool opens a PDF by page range and opens images, so look at diagram pages with it. Without `pdftoppm`, PyMuPDF (`python -m pip install pymupdf`) renders a page: `python -c "import pymupdf, sys; pymupdf.open(sys.argv[1])[int(sys.argv[2]) - 1].get_pixmap(dpi=110).save(sys.argv[3])" L1.pdf 17 slide-17.png`. Without `markitdown`, python-pptx (`python -m pip install python-pptx`) gives each slide's text (`shape.text_frame.text`) and its speaker notes (`slide.notes_slide.notes_text_frame.text`). Without `soffice`, PowerPoint on Windows exports the slides itself: in PowerShell, open the file on a `PowerPoint.Application` COM object with `Presentations.Open(<full path>, $true, $false, $false)` and call `SaveAs(<full path of the PDF>, 32)`. With none of these, ask the student to save the slides as a PDF.
+  - **Commands.** Where `python3` isn't a command, which is common on Windows, use `python`.
+  - **The browser check** needs Playwright for Python (`python -m pip install playwright`). It drives the computer's own Chrome when Playwright's Chromium isn't downloaded. If the checker prints "browser check skipped", install Playwright, or open the page in a browser and look at every tab yourself, and say in the reply which you did.
+  - **The blind check** in step 6 goes to a subagent.
+  - **Publishing** in step 7 uses the Artifact tool. Its `quickstart` action with the intent `other` takes the place of `list_types` and of both `guide` topics (design and pages), and the page rules it returns win over this file wherever the two differ. Publishing `index.html` with the icon `study` takes the place of `publish_files`. For Check with Claude, pass `capabilities: {sample: {}}` in that same publish call, which takes the place of `describe_capabilities` and `declare_capabilities`. Its `list` action takes the place of `list_artifacts`. Publishing the same file again updates the lab in place with no `base_version`, and a lab from an earlier session is updated by passing its `url`.
+  - **The chat-only variant** has no quiz widget. Ask each question with the question tool (AskUserQuestion), or as lettered options in text.
+- **Anywhere a page can't be published:** give the student `index.html` itself. It runs when opened from disk, and only Check with Claude needs a published page.
 
 ## 1. Read the source and learn the exam format
 
@@ -20,13 +34,13 @@ You write the content as one JSON block, the topic visuals as HTML and SVG, and 
 
 **Index the slides first.** Write one line per slide with its number, title and content. Mark slides with nothing to test, such as the title, agenda or references, as skip. Pasted notes and videos have no page numbers, so number the sections or minutes yourself and tell the student.
 
-Write down every slide you couldn't read, such as a blurry photo or a diagram with no text. Never fill one in from memory. Put a `<p class="flag">` at that spot in the topic instead, for example "Slide 17 is a diagram I couldn't read. These four types are the textbook's, so check the slide."
+Write down every slide you couldn't read, such as a blurry photo or a diagram with no text. Never fill one in from memory. Put a `<p class="flag">` at that spot in the topic instead, for example "Slide 17 is a diagram I couldn't read. These four types are the textbook's, so check the slide." List that slide under `skip` in the data as well, so the checker doesn't count it as uncovered.
 
 **Exam format.** If the student hasn't said, ask once as a multi-select, with AskUserQuestion if you have it: multiple choice, written answers, problems and calculations, or not sure. If nobody answers, build the mix and say so in the reply.
 
 **Past papers.** If the student shares past exams or the lecturer's sample questions, copy their question types, wording, difficulty and verbs. Note which topics came up before. Label your own questions as practice, never as the real exam.
 
-**Graded work.** If the material is an assignment or take-home test the student will hand in, don't publish its answers. Build practice on the same lectures instead.
+**Graded work.** If the material is an assignment or take-home test the student will hand in, don't publish its answers. Build practice on the same lectures instead, and keep the assignment's own numbers and wording out of it, generated problems included. Tell the student why in a sentence.
 
 ## 2. Outline the topics
 
@@ -96,7 +110,7 @@ Across the page:
 - Turn every trap and every count into a question.
 - Work out every number in a question or answer with code, never in your head.
 - The explanation says why the answer is right and names the fact it gets confused with, in one or two sentences. The page adds the slide number from the ref.
-- The engine shuffles the options of every question except true/false, so answer position doesn't matter.
+- The engine shuffles the options of every question except true/false, so answer position doesn't matter on the page. The blind file in step 6 keeps the order you wrote, so spread the right answer over the positions as you write.
 
 ### Writing flashcards
 - One fact per card. The front is a specific question, not a topic. Write "What does the Turing test check?", not "Turing test".
@@ -190,7 +204,7 @@ Quiz answers are 0-based option indexes. Refs are slide numbers or ranges, such 
 ## 6. Check once, then fix
 
 1. Run `python3 check_lab.py index.html --browser --shot topic-N`, with N the most diagram-heavy topic. Fix every ERROR. Fix these warnings as well: uncovered slides, card fronts that are topics, long backs, a correct option much longer than the rest, and overlapping or clipped labels.
-2. Check the answer key blind. `--blind blind.json` writes the questions without answers. Give a fresh agent the source files and blind.json, and ask for `{"t1#1": "B", …}` from the lecture alone, with "?" where the lecture doesn't settle it or two options fit. Run `--compare answers.json` and fix each disagreement, whether it is a wrong key, unclear wording or two defensible options. Without an agent tool, answer blind.json yourself from the source without looking at the key.
+2. Check the answer key blind. `--blind blind.json` writes the questions without answers. Give a fresh agent the source files and blind.json, and ask for `{"t1#1": "B", …}` from the lecture alone, with "?" where the lecture doesn't settle it or two options fit. Run `--compare answers.json` and fix each disagreement, whether it is a wrong key, unclear wording or two defensible options. Without an agent tool, answer blind.json yourself from the source without looking at the key, and say in the reply that no second reader checked it.
 3. Look at the two screenshots once. Fix what you see, rerun the checker, then stop. Don't loop.
 
 ## 7. Publish
@@ -209,4 +223,4 @@ Keep it short. Give one line on what the page is, the tabs and what each does, a
 - If the student wants paper, make the Sheet content into a doc with the Docs type, which exports PDF and Word. The lab page can't print.
 
 ## Chat-only variant
-If the student only wants a quick walkthrough in chat, explain each topic simply, with tables for anything you can compare, and put a `quiz_display_v0` widget after each topic. Then offer the full lab.
+If the student only wants a quick walkthrough in chat, explain each topic simply, with tables for anything you can compare, and put a `quiz_display_v0` widget after each topic. Where there is no such widget, as in Claude Code, ask with the question tool or as lettered options in text. The rules of step 1 still hold: follow the lecture, and name any slide you couldn't read. Then offer the full lab.

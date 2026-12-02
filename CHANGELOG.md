@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.2.0 (2026-12-02)
+
+The skill now runs in Claude Code on your own computer, not only in the Claude app.
+
+- A new "Where you're running" section in SKILL.md. For Claude Code it says how to read slides when `pdftoppm`, `markitdown` or LibreOffice are missing (PyMuPDF, python-pptx, PowerPoint itself on Windows), to use `python` where `python3` isn't a command, what the browser check needs, and which Artifact tool actions take the place of the Claude app's publishing tools. Every command in it was run on Windows 11 first.
+- Where a page can't be published at all, the student gets `index.html`, which runs opened from disk.
+- First test cases for the skill itself, in `evals/`, and the results of their first run in the README.
+- From that run: an unreadable slide is listed under `skip` as well as flagged; the right answer is spread over the option positions, because the blind file keeps the written order; an agent that answers its own blind file says so; practice built beside a graded assignment keeps off the assignment's numbers; and the chat-only walkthrough says what to use where there is no quiz widget.
+- The description names more of the words students use ("help me study this", "quiz me on this lecture", "I have an exam tomorrow").
+- `tests/flow_test.py` uses the computer's own Chrome when Playwright's Chromium isn't downloaded, as `check_lab.py` already did, so the tests run on a PC that only has Chrome.
+
 ## 2.1.1 (2026-11-20)
 
 - When the skill's files are missing, Claude asks the student to install it again instead of downloading the engine from GitHub while it works. The skill never fetches code it then runs.
