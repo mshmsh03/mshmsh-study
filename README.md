@@ -27,6 +27,8 @@ claude plugin marketplace add mshmsh03/mshmsh-skills
 claude plugin install mshmsh-study@mshmsh-skills
 ```
 
+Then turn on updates for it once: type `/plugin`, open the Marketplaces tab, pick mshmsh-skills and turn auto-update on. It is off by default for marketplaces outside Anthropic's. Without it, `claude plugin update mshmsh-study@mshmsh-skills` gets the newest version.
+
 **Claude Code, as a plain skill:**
 
 ```bash
