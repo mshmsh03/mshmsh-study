@@ -23,7 +23,8 @@ jobs:
       - name: Build mshmsh-study.zip
         run: |
           mkdir -p dist/mshmsh-study
-          cp -r SKILL.md README.md LICENSE CHANGELOG.md assets scripts dist/mshmsh-study/
+          cp -r skills/mshmsh-study/. dist/mshmsh-study/
+          cp README.md LICENSE CHANGELOG.md dist/mshmsh-study/
           cd dist && zip -qr mshmsh-study.zip mshmsh-study
       - name: Put it on the "latest" release
         env:
