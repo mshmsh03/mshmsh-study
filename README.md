@@ -45,7 +45,7 @@ Then type `/mshmsh-study`, or ask Claude to turn a lecture into a study page. To
 2. **Outline 5 to 8 topics** in the lecture's order: definitions, counts, names and dates, formulas, traps, and what the lecturer stressed.
 3. **Pick a visual** for each topic from the shape of its content.
 4. **Write the practice.** Questions have one defensible answer and real distractors, each flashcard holds one fact, and problem generators use the lecture's method and rounding.
-5. **Build one HTML page.** Claude copies the engine, its stylesheet and the checker from `assets/` and `scripts/` into the lab, so every lab runs the same tested code.
+5. **Build one HTML page.** Claude copies the engine, its stylesheet and the checker from the skill folder into the lab, so every lab runs the same tested code.
 6. **Check it.** `check_lab.py` checks the data, slide coverage, answer keys and generators, then clicks through the page at phone and desktop width looking for errors and overlapping labels. A fresh agent then answers the quiz blind from the lecture, and every disagreement with the key gets fixed.
 7. **Publish** it as a page you can open on your phone.
 
@@ -59,10 +59,10 @@ Reading slides uses `pdftoppm`, LibreOffice and `markitdown` when they're instal
 
 | Path | What it is |
 | --- | --- |
-| `SKILL.md` | The workflow |
-| `assets/engine.js` | The lab engine: quiz, written answers, practice problems, games, flashcards, mistakes, sheet and final |
-| `assets/engine.css` | The engine's stylesheet, which each lab restyles to match its look |
-| `scripts/check_lab.py` | The checker every lab passes before it's published |
+| `skills/mshmsh-study/SKILL.md` | The workflow |
+| `skills/mshmsh-study/assets/engine.js` | The lab engine: quiz, written answers, practice problems, games, flashcards, mistakes, sheet and final |
+| `skills/mshmsh-study/assets/engine.css` | The engine's stylesheet, which each lab restyles to match its look |
+| `skills/mshmsh-study/scripts/check_lab.py` | The checker every lab passes before it's published |
 | `tests/run.py` | Runs all the tests |
 | `tests/sample/lab.html` | A sample lab (Operating Systems, CPU scheduling) written the way the skill says |
 | `tests/flow_test.py` | Clicks through every part of a built lab |

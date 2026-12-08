@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tests for mshmsh-study. Run from anywhere: python3 tests/run.py
 
-1. Copies engine.js, engine.css and check_lab.py from assets/ and scripts/ with the skill's own command.
+1. Copies engine.js, engine.css and check_lab.py from the skill folder with the skill's own command.
 2. Builds the sample lab the way the skill says, with the skill's own fill-in command.
 3. check_lab.py must pass the sample lab, browser check included.
 4. flow_test.py clicks through every part of the built lab.
@@ -13,7 +13,8 @@ root = pathlib.Path(__file__).resolve().parent.parent
 out = root / "tests" / "out"
 shutil.rmtree(out, ignore_errors=True)
 out.mkdir(parents=True)
-skill = (root / "SKILL.md").read_text(encoding="utf-8")
+skill_dir = root / "skills" / "mshmsh-study"
+skill = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
 copy_cmd, inline = re.findall(r"```bash\n(.*?)```", skill, re.S)[:2]
 fails = []
 
@@ -29,7 +30,7 @@ def step(name, ok, detail=""):
         print(detail.strip()[-3000:])
 
 
-r = subprocess.run(["bash", "-c", copy_cmd.replace("<skill base dir>", root.as_posix())], cwd=out, capture_output=True, text=True)
+r = subprocess.run(["bash", "-c", copy_cmd.replace("<skill base dir>", skill_dir.as_posix())], cwd=out, capture_output=True, text=True)
 made = all((out / f).exists() for f in ("engine.js", "engine.css", "check_lab.py"))
 step("the skill's copy command copies engine.js, engine.css and check_lab.py", r.returncode == 0 and made, r.stderr)
 
